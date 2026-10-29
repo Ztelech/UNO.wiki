@@ -1,5 +1,5 @@
 ## UNO
-Este proyecto es una aplicación que creará y gestionará un juego en Java replica del popular uno
+Este proyecto es un videojuego virtual del clásico juego de cartas UNO desarrollado en Java, diseñado para permitir partidas locales de 2 a 10 personas reales siguiendo fielmente las reglas oficiales.
 ### Componentes Técnicos
 * Lenguaje Java
 * JEK26
