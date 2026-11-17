@@ -183,5 +183,4 @@ classDiagram
     ImpOperacionesJugadorBD --> GestorConexion : usa
     ImpOperacionesPartidaBD --> GestorConexion : usa
 
-    note for GestorPartidaUno "Reglas +4 y Robo: 1) iniciarDescarte() devuelve COMODIN_TOMA_CUATRO al mazo (RF04). 2) validarUsoTomaCuatro() exige no tener cartas del color activo (RF09). 3) jugarCartaRecienRobada() permite jugar en el mismo turno tras robar (RF11)."
-```
+    ```
