@@ -14,14 +14,21 @@ classDiagram
             -indiceJugadorActivo: int
             -sentidoHorario: boolean
             -colorActivo: ColorCarta
+            -cartaRecienRobada: Carta
+            -conteoPuntosActivo: boolean
             -semilla: long
             -logAcciones: StringBuilder
             -daoPartidas: ImpOperacionesPartidaBD
-            +configurarPartida(jugadores: List~Jugador~, semilla: long) void
+            +configurarPartida(jugadores: List~Jugador~, semilla: long, conteoPuntosActivo: boolean) void
             +repartirManosIniciales() void
             +iniciarDescarte() void
+            +esCartaInicialValida(carta: Carta) boolean
+            +obtenerCartaSuperiorDescarte() Carta
+            +obtenerManoJugador(idJugador: int) List~Carta~
+            +validarUsoTomaCuatro(jugador: Jugador) boolean
             +jugarTurno(jugador: Jugador, carta: Carta, colorElegido: ColorCarta) boolean
             +robarCartaUno(jugador: Jugador) Carta
+            +jugarCartaRecienRobada(jugador: Jugador, aceptarJugada: boolean, colorElegido: ColorCarta) boolean
             +pasarTurno() void
             +cantarUno(jugador: Jugador) void
             +denunciarNoUno(acusador: Jugador, acusado: Jugador) void
@@ -36,17 +43,22 @@ classDiagram
             +generar108Cartas() void
             +barajar() void
             +robar() Carta
+            +devolverAlMazo(carta: Carta) void
             +reciclarDescarte(descartes: List~Carta~) void
+            +obtenerCartasRestantes() List~Carta~
         }
 
         class AuditorSemilla {
             +auditarCartaRobada(idCarta: int, posicionEsperadaMazo: int) boolean
+            +validarCartaPertenenciaSemilla(idJugador: int, carta: Carta, semilla: long) boolean
             +detectarAlteracionMemoria(manoJugador: List~Carta~, manoCalculadaPorSemilla: List~Carta~) boolean
+            +verificarIntegridadMazoRestante(semilla: long, mazoActual: List~Carta~, totalCartasExtraidas: int) boolean
             +auditarPartidaCompleta(semilla: long, logAcciones: String) boolean
         }
 
         class GestorRanking {
             -daoJugadores: ImpOperacionesJugadorBD
+            +registrarOSeleccionarPerfil(nombre: String) Jugador
             +procesarResultadosPartida(ganador: Jugador, puntosNuevos: int, todosLosJugadores: List~Jugador~) void
             +generarTablaPosicionesTop10() List~Jugador~
             +obtenerEstadisticasJugador(idJugador: int) String
@@ -76,6 +88,7 @@ classDiagram
             +agregarCarta(c: Carta) void
             +jugarCarta(indice: int) Carta
             +tieneColor(color: ColorCarta) boolean
+            +tieneCartaJugable(cartaDescarte: Carta, colorActivo: ColorCarta) boolean
             +calcularPuntosMano() int
         }
 
@@ -123,6 +136,7 @@ classDiagram
             +crear(dato: Jugador) void
             +obtenerTodos() List~Jugador~
             +actualizar(dato: Jugador) void
+            +buscarPorNombre(nombre: String) Jugador
             +obtenerRankingOrdenadoPorPuntos() List~Jugador~
         }
 
@@ -168,4 +182,6 @@ classDiagram
     %% Relaciones en Capa Persistencia
     ImpOperacionesJugadorBD --> GestorConexion : usa
     ImpOperacionesPartidaBD --> GestorConexion : usa
+
+    note for GestorPartidaUno "Reglas +4 y Robo: 1) iniciarDescarte() devuelve COMODIN_TOMA_CUATRO al mazo (RF04). 2) validarUsoTomaCuatro() exige no tener cartas del color activo (RF09). 3) jugarCartaRecienRobada() permite jugar en el mismo turno tras robar (RF11)."
 ```
